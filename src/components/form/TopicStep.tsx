@@ -4,11 +4,11 @@ import React from "react";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
-import { FormData, SkillLevel } from "@/lib/types";
+import { PathFormData, SkillLevel } from "@/lib/types";
 
 interface TopicStepProps {
-  data: FormData;
-  onChange: (updates: Partial<FormData>) => void;
+  data: PathFormData;
+  onChange: (updates: Partial<PathFormData>) => void;
   errors: Record<string, string>;
 }
 

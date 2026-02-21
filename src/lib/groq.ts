@@ -1,4 +1,4 @@
-import { FormData, YouTubeVideo, LearningPath, LearningModule, PathVariant, WeekSchedule, SupplementaryResource } from "./types";
+import { PathFormData, YouTubeVideo, LearningPath, LearningModule, PathVariant, WeekSchedule, SupplementaryResource } from "./types";
 
 const LABEL_MAP = {
   skillLevel: {
@@ -61,7 +61,7 @@ function mapLabels<T extends string>(
   return values.map((v) => map[v] || v).join(", ") || "None specified";
 }
 
-function buildPrompt(formData: FormData, videos: YouTubeVideo[]): string {
+function buildPrompt(formData: PathFormData, videos: YouTubeVideo[]): string {
   const videoList = videos
     .map(
       (v, i) =>
@@ -189,7 +189,7 @@ CRITICAL: Use ONLY video IDs from the provided list. Do not invent video IDs.`;
 
 export async function generateLearningPath(
   apiKey: string,
-  formData: FormData,
+  formData: PathFormData,
   videos: YouTubeVideo[]
 ): Promise<LearningPath> {
   const prompt = buildPrompt(formData, videos);

@@ -2,11 +2,11 @@
 
 import React from "react";
 import Select from "@/components/ui/Select";
-import { FormData, HoursPerWeek, Timeline } from "@/lib/types";
+import { PathFormData, HoursPerWeek, Timeline } from "@/lib/types";
 
 interface TimeStepProps {
-  data: FormData;
-  onChange: (updates: Partial<FormData>) => void;
+  data: PathFormData;
+  onChange: (updates: Partial<PathFormData>) => void;
 }
 
 const HOURS_OPTIONS = [

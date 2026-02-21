@@ -43,7 +43,7 @@ export type IncludeFilter =
   | "quizzes"
   | "resources";
 
-export interface FormData {
+export interface PathFormData {
   topic: string;
   skillLevel: SkillLevel;
   learningGoal: string;
@@ -88,7 +88,6 @@ export interface PathVideo {
   keyTakeaways: string[];
   prerequisites: string[];
   practiceSuggestion: string;
-  watchByDate?: string;
 }
 
 export interface ModuleCheck {
@@ -130,7 +129,6 @@ export interface WeekSchedule {
   week: number;
   videoIds: string[];
   totalHours: number;
-  projectId?: string;
 }
 
 export interface SupplementaryResource {
@@ -143,7 +141,7 @@ export interface SupplementaryResource {
 export interface LearningPath {
   id: string;
   createdAt: string;
-  formData: FormData;
+  formData: PathFormData;
   summary: {
     topic: string;
     totalVideos: number;

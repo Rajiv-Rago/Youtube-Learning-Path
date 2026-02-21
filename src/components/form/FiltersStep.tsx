@@ -2,11 +2,11 @@
 
 import React from "react";
 import Checkbox from "@/components/ui/Checkbox";
-import { FormData, ExcludeFilter, IncludeFilter } from "@/lib/types";
+import { PathFormData, ExcludeFilter, IncludeFilter } from "@/lib/types";
 
 interface FiltersStepProps {
-  data: FormData;
-  onChange: (updates: Partial<FormData>) => void;
+  data: PathFormData;
+  onChange: (updates: Partial<PathFormData>) => void;
 }
 
 const EXCLUDE_OPTIONS: { value: ExcludeFilter; label: string; desc: string }[] = [

@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { searchVideos } from "@/lib/youtube";
-import { generateLearningPath } from "@/lib/openai";
-import { FormData } from "@/lib/types";
+import { generateLearningPath } from "@/lib/groq";
+import { PathFormData } from "@/lib/types";
 
 export async function POST(request: NextRequest) {
   try {
-    const formData: FormData = await request.json();
+    const formData: PathFormData = await request.json();
 
     // Validate required fields
     if (!formData.topic?.trim()) {

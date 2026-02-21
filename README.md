@@ -68,7 +68,7 @@ src/
     PathContext.tsx        # Global state management
   lib/
     youtube.ts            # YouTube Data API client
-    openai.ts             # Groq LLM integration
+    groq.ts               # Groq LLM integration
     types.ts              # TypeScript interfaces
     storage.ts            # localStorage persistence
 ```

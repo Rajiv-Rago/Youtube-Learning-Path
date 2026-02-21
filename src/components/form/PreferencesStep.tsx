@@ -3,15 +3,15 @@
 import React from "react";
 import Checkbox from "@/components/ui/Checkbox";
 import {
-  FormData,
+  PathFormData,
   VideoLength,
   TeachingStyle,
   CreatorType,
 } from "@/lib/types";
 
 interface PreferencesStepProps {
-  data: FormData;
-  onChange: (updates: Partial<FormData>) => void;
+  data: PathFormData;
+  onChange: (updates: Partial<PathFormData>) => void;
 }
 
 const VIDEO_LENGTHS: { value: VideoLength; label: string; desc: string }[] = [

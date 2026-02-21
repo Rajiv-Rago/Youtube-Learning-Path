@@ -95,7 +95,7 @@ export function updateVideoStatus(
       .split("T")[0];
     if (progress.lastStreakDate === yesterday) {
       progress.streakDays += 1;
-    } else if (progress.lastStreakDate !== today) {
+    } else {
       progress.streakDays = 1;
     }
     progress.lastStreakDate = today;

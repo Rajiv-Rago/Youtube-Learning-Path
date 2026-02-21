@@ -9,11 +9,11 @@ import TimeStep from "@/components/form/TimeStep";
 import FiltersStep from "@/components/form/FiltersStep";
 import Button from "@/components/ui/Button";
 import { usePathContext } from "@/context/PathContext";
-import { FormData } from "@/lib/types";
+import { PathFormData } from "@/lib/types";
 
 const STEPS = ["Topic", "Preferences", "Time", "Filters"];
 
-const DEFAULT_FORM: FormData = {
+const DEFAULT_FORM: PathFormData = {
   topic: "",
   skillLevel: "complete_beginner",
   learningGoal: "",
@@ -31,10 +31,10 @@ export default function HomePage() {
   const { generatePath, isGenerating, generationError, paths } =
     usePathContext();
   const [step, setStep] = useState(0);
-  const [formData, setFormData] = useState<FormData>(DEFAULT_FORM);
+  const [formData, setFormData] = useState<PathFormData>(DEFAULT_FORM);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const updateForm = (updates: Partial<FormData>) => {
+  const updateForm = (updates: Partial<PathFormData>) => {
     setFormData((prev) => ({ ...prev, ...updates }));
     // Clear related errors
     const keys = Object.keys(updates);

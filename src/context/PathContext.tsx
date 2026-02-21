@@ -5,7 +5,7 @@ import {
   LearningPath,
   PathProgress,
   VideoProgress,
-  FormData,
+  PathFormData,
 } from "@/lib/types";
 import * as storage from "@/lib/storage";
 
@@ -19,7 +19,7 @@ interface PathContextType {
   isGenerating: boolean;
   generationError: string | null;
   // Actions
-  generatePath: (formData: FormData) => Promise<void>;
+  generatePath: (formData: PathFormData) => Promise<void>;
   setCurrentPath: (pathId: string) => void;
   markVideoStatus: (videoId: string, status: VideoProgress["status"]) => void;
   updateNotes: (videoId: string, notes: string) => void;
@@ -55,7 +55,7 @@ export function PathProvider({ children }: { children: React.ReactNode }) {
     setCurrentProgress(progress);
   }, []);
 
-  const generatePath = useCallback(async (formData: FormData) => {
+  const generatePath = useCallback(async (formData: PathFormData) => {
     setIsGenerating(true);
     setGenerationError(null);
 

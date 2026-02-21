@@ -1,4 +1,10 @@
-# YouTube Learning Path Builder - Project Specification
+# YouTube Learning Path Builder - Project Specification (SUPERSEDED)
+
+> **This document is outdated.** It was written for the initial MVP and references OpenAI/GPT-4. See `docs/00-overview.md` through `docs/09-future-plans.md` for the current production specs.
+
+---
+
+# Original Specification (for reference only)
 
 ## Overview
 A web application that creates structured, AI-powered learning paths from YouTube videos. Users describe what they want to learn, their preferences, and time commitment. The app searches YouTube, curates videos using GPT-4, and presents a structured curriculum with progress tracking.

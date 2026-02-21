@@ -118,9 +118,10 @@ youtube-learning-path/
 │   ├── lib/
 │   │   ├── types.ts             # Updated: add User, Subscription types
 │   │   ├── youtube.ts           # (keep as-is)
-│   │   ├── openai.ts            # (keep as-is, already uses Groq)
+│   │   ├── groq.ts              # LLM integration (renamed from openai.ts)
 │   │   ├── storage.ts           # DEPRECATED: replaced by API calls
-│   │   ├── db.ts                # NEW: MongoDB connection singleton
+│   │   ├── db.ts                # NEW: MongoDB connection singleton (Mongoose)
+│   │   ├── mongodb-client.ts    # NEW: Native MongoClient for NextAuth adapter
 │   │   ├── auth.ts              # NEW: NextAuth config
 │   │   ├── stripe.ts            # NEW: Stripe client + helpers
 │   │   ├── rate-limit.ts        # NEW: Rate limiting config

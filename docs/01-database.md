@@ -67,6 +67,10 @@ export interface IUser extends Document {
   pathsGeneratedThisMonth: number;       // Resets on billing cycle
   usagePeriodStart: Date;                // Start of current billing period
 
+  // Password reset (credentials users only)
+  resetToken: string | null;             // SHA-256 hashed token
+  resetTokenExpiry: Date | null;         // 1-hour expiry
+
   // Metadata
   createdAt: Date;
   updatedAt: Date;
@@ -101,6 +105,8 @@ const UserSchema = new Schema<IUser>(
     stripeSubscriptionId: { type: String, default: null, sparse: true },
     pathsGeneratedThisMonth: { type: Number, default: 0 },
     usagePeriodStart: { type: Date, default: Date.now },
+    resetToken: { type: String, default: null },
+    resetTokenExpiry: { type: Date, default: null },
     lastLoginAt: { type: Date, default: Date.now },
   },
   { timestamps: true }

@@ -41,43 +41,46 @@ export async function searchVideos(
   ];
 
   const allVideoIds: Set<string> = new Set();
-  const videoIdArrays: string[][] = [];
 
-  for (const query of searchQueries) {
-    const params = new URLSearchParams({
-      part: "snippet",
-      q: query,
-      type: "video",
-      maxResults: String(Math.ceil(maxResults / searchQueries.length)),
-      order,
-      key: apiKey,
-      videoEmbeddable: "true",
-      relevanceLanguage: "en",
-    });
+  // Run all search queries in parallel
+  const searchResults = await Promise.all(
+    searchQueries.map(async (query) => {
+      const params = new URLSearchParams({
+        part: "snippet",
+        q: query,
+        type: "video",
+        maxResults: String(Math.ceil(maxResults / searchQueries.length)),
+        order,
+        key: apiKey,
+        videoEmbeddable: "true",
+        relevanceLanguage: "en",
+      });
 
-    if (publishedAfter) {
-      params.set("publishedAfter", publishedAfter);
-    }
+      if (publishedAfter) {
+        params.set("publishedAfter", publishedAfter);
+      }
 
-    const res = await fetch(`${YOUTUBE_API_BASE}/search?${params}`);
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(`YouTube search failed: ${err.error?.message || res.statusText}`);
-    }
+      const res = await fetch(`${YOUTUBE_API_BASE}/search?${params}`);
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(`YouTube search failed: ${err.error?.message || res.statusText}`);
+      }
 
-    const data = await res.json();
-    const ids: string[] = [];
+      return res.json();
+    })
+  );
+
+  // Deduplicate video IDs across all search results
+  const allIds: string[] = [];
+  for (const data of searchResults) {
     for (const item of data.items || []) {
       const id = item.id?.videoId;
       if (id && !allVideoIds.has(id)) {
         allVideoIds.add(id);
-        ids.push(id);
+        allIds.push(id);
       }
     }
-    videoIdArrays.push(ids);
   }
-
-  const allIds = videoIdArrays.flat();
   if (allIds.length === 0) return [];
 
   // Fetch details in batches of 50

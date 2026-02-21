@@ -25,6 +25,11 @@ export default function ModuleCard({
 }: ModuleCardProps) {
   const [expanded, setExpanded] = useState(isActive);
 
+  // Sync expanded state when isActive changes (e.g. clicking roadmap)
+  React.useEffect(() => {
+    if (isActive) setExpanded(true);
+  }, [isActive]);
+
   const watchedCount = mod.videos.filter(
     (v) => progress.videoProgress[v.videoId]?.status === "watched"
   ).length;

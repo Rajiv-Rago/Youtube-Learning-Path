@@ -1,4 +1,10 @@
-# Architecture
+# Architecture (SUPERSEDED)
+
+> **This document is outdated.** It was written for the initial MVP and references OpenAI/GPT-4, which has since been replaced with Groq. See `docs/00-overview.md` for the current architecture.
+
+---
+
+# Original Architecture (for reference only)
 
 ## Directory Structure
 

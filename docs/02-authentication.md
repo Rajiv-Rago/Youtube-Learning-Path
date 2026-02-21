@@ -25,6 +25,42 @@ npm install -D @types/bcryptjs @types/nodemailer
 
 ## NextAuth Configuration
 
+### File: `src/lib/mongodb-client.ts`
+
+The NextAuth MongoDB adapter requires a native `MongoClient` promise (not Mongoose). This is separate from the Mongoose `connectDB()` in `db.ts`.
+
+```typescript
+import { MongoClient } from "mongodb";
+
+const MONGODB_URI = process.env.MONGODB_URI!;
+
+if (!MONGODB_URI) {
+  throw new Error("MONGODB_URI environment variable is not set");
+}
+
+let client: MongoClient;
+let clientPromise: Promise<MongoClient>;
+
+if (process.env.NODE_ENV === "development") {
+  // Reuse client in dev to avoid multiple connections during HMR
+  const globalWithMongo = global as typeof globalThis & {
+    _mongoClientPromise?: Promise<MongoClient>;
+  };
+  if (!globalWithMongo._mongoClientPromise) {
+    client = new MongoClient(MONGODB_URI);
+    globalWithMongo._mongoClientPromise = client.connect();
+  }
+  clientPromise = globalWithMongo._mongoClientPromise;
+} else {
+  client = new MongoClient(MONGODB_URI);
+  clientPromise = client.connect();
+}
+
+export default clientPromise;
+```
+
+---
+
 ### File: `src/lib/auth.ts`
 
 ```typescript
@@ -80,14 +116,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-    async jwt({ token, user, account }) {
-      // On initial sign-in, attach user data to token
+    async jwt({ token, user, trigger }) {
+      // On initial sign-in, load user data into token
       if (user) {
         token.id = user.id;
-        token.tier = "free"; // Will be loaded from DB
+        await connectDB();
+        const dbUser = await User.findById(user.id).select("tier").lean();
+        token.tier = dbUser?.tier || "free";
       }
-      // Load tier from DB on every token refresh (once per session)
-      if (token.id) {
+      // On explicit session update (triggered after Stripe webhook changes tier),
+      // refresh tier from DB. Call update() client-side to trigger this.
+      if (trigger === "update") {
         await connectDB();
         const dbUser = await User.findById(token.id).select("tier").lean();
         if (dbUser) {
@@ -384,5 +423,5 @@ POST /api/auth/reset-password
 2. **JWT secret**: 32-byte random hex in `NEXTAUTH_SECRET`
 3. **CSRF protection**: Built into NextAuth (state parameter in OAuth, CSRF tokens for credentials)
 4. **Rate limiting**: Sign-in and sign-up endpoints rate limited (see `04-security.md`)
-5. **Account linking**: `allowDangerousEmailAccountLinking` enabled — if a user signs up with email then later signs in with Google using the same email, accounts are linked. This is intentional for UX.
+5. **Account linking**: `allowDangerousEmailAccountLinking` enabled — if a user signs up with email then later signs in with Google using the same email, accounts are linked. This is a **conscious tradeoff**: the theoretical risk is that an attacker controlling a Google account with the victim's email could take over the account. In practice, Google verifies email ownership, making this attack very difficult. For a learning path app (low-value target), the UX benefit of seamless linking outweighs the risk. Revisit this decision if the app ever handles sensitive financial or personal data beyond Stripe billing.
 6. **Session expiry**: 7 days. No refresh tokens for credentials (user re-authenticates).
