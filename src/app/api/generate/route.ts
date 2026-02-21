@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     }
 
     const youtubeKey = process.env.YOUTUBE_API_KEY;
-    const openaiKey = process.env.OPENAI_API_KEY;
+    const groqKey = process.env.GROQ_API_KEY;
 
     if (!youtubeKey) {
       return NextResponse.json(
@@ -24,9 +24,9 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       );
     }
-    if (!openaiKey) {
+    if (!groqKey) {
       return NextResponse.json(
-        { error: "OpenAI API key not configured. Add OPENAI_API_KEY to .env.local" },
+        { error: "Groq API key not configured. Add GROQ_API_KEY to .env.local" },
         { status: 500 }
       );
     }
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Generate learning path with AI
-    const path = await generateLearningPath(openaiKey, formData, videos);
+    const path = await generateLearningPath(groqKey, formData, videos);
 
     return NextResponse.json(path);
   } catch (error) {
