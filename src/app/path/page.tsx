@@ -34,10 +34,10 @@ function PathContent() {
     const id = searchParams.get("id");
     if (id) {
       setCurrentPath(id);
-    } else if (paths.length > 0 && !currentPath) {
+    } else if (paths.length > 0) {
       setCurrentPath(paths[0].id);
     }
-  }, [searchParams, paths, currentPath, setCurrentPath]);
+  }, [searchParams, paths, setCurrentPath]);
 
   // Set first incomplete module as active
   useEffect(() => {
