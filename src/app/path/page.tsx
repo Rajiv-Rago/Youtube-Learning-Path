@@ -116,7 +116,7 @@ function PathContent() {
       )}
 
       {/* Summary */}
-      <PathSummary path={currentPath} progress={currentProgress} />
+      <PathSummary path={currentPath} progress={currentProgress} visibleModules={visibleModules} />
 
       {/* Roadmap */}
       <Roadmap
@@ -133,6 +133,7 @@ function PathContent() {
           {currentPath.variants.length > 0 && (
             <AlternativePaths
               variants={currentPath.variants}
+              modules={currentPath.modules}
               activeVariant={currentProgress.activeVariant}
               onSwitch={switchVariant}
             />

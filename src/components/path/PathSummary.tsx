@@ -1,17 +1,18 @@
 "use client";
 
 import React from "react";
-import { LearningPath, PathProgress } from "@/lib/types";
+import { LearningModule, LearningPath, PathProgress } from "@/lib/types";
 
 interface PathSummaryProps {
   path: LearningPath;
   progress: PathProgress;
+  visibleModules: LearningModule[];
 }
 
-export default function PathSummary({ path, progress }: PathSummaryProps) {
+export default function PathSummary({ path, progress, visibleModules }: PathSummaryProps) {
   const { summary } = path;
 
-  const allVideos = path.modules.flatMap((m) => m.videos);
+  const allVideos = visibleModules.flatMap((m) => m.videos);
   const watchedCount = allVideos.filter(
     (v) => progress.videoProgress[v.videoId]?.status === "watched"
   ).length;
@@ -43,7 +44,7 @@ export default function PathSummary({ path, progress }: PathSummaryProps) {
 
       {/* Stats grid */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        <StatCard label="Videos" value={`${watchedCount}/${summary.totalVideos}`} />
+        <StatCard label="Videos" value={`${watchedCount}/${allVideos.length}`} />
         <StatCard label="Video time" value={`${summary.totalVideoHours}h`} />
         <StatCard
           label="Hours watched"
